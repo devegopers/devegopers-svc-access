@@ -4,14 +4,14 @@ import (
 	"devegopers-svc-golden/internal/domain/models"
 	"devegopers-svc-golden/internal/domain/types"
 	"devegopers-svc-golden/internal/test"
+	"fmt"
+	"os"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
 )
-
-const testPostgresDSN = "postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable"
 
 func TestPostgresRepositorySave(t *testing.T) {
 	repository := newTestRepository(t)
@@ -86,7 +86,9 @@ func TestPostgresRepositoryDelete(t *testing.T) {
 func newTestRepository(t *testing.T) *PostgresRepository {
 	t.Helper()
 
-	repository, err := NewPostgresRepository(testPostgresDSN)
+	dsn := os.Getenv("DATABASE_DSN")
+	fmt.Println("dsn", dsn)
+	repository, err := NewPostgresRepository(dsn)
 	assert.NoError(t, err)
 
 	return repository

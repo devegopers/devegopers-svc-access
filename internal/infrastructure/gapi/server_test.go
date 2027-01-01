@@ -7,6 +7,7 @@ import (
 	"devegopers-svc-golden/internal/infrastructure/gapi"
 	"devegopers-svc-golden/internal/test"
 	"net"
+	"os"
 	"strings"
 	"testing"
 
@@ -19,11 +20,9 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
-const testPostgresDSN = "postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable"
-
 var hasher = clients.NewBCryptHasher()
 var tokener = clients.NewJWTTokener()
-var repository, err = clients.NewPostgresRepository(testPostgresDSN)
+var repository, _ = clients.NewPostgresRepository(os.Getenv("DATABASE_DSN"))
 
 func TestHealthy(t *testing.T) {
 	server := gapi.NewServer(repository, hasher, tokener)
