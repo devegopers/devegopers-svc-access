@@ -56,4 +56,5 @@ jobs:
       - name: Run tests
         env:
           DATABASE_DSN: postgres://postgres:postgres@127.0.0.1:5433/service_credentials?sslmode=disable
-        run: make test
+          JWT_SECRET: 12345
+        run: go test -v ./...
