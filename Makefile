@@ -1,21 +1,26 @@
 test:
 	JWT_SECRET=12345 \
-	bash bin/app/tests.sh
+	go test -v --count=1 ./...
 
 start:
 	JWT_SECRET=12345 \
-	SERVER_ADDRESS=":8000" \
+	SERVER_ADDRESS=":3000" \
 	DATABASE_DSN=postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable \
-	bash bin/app/start.sh
+	go run cmd/grpc/main.go
 
 git-hook:
-	bash bin/support/githook.sh
+	cp etc/pre-commit .git/hooks/pre-commit
+	chmod +x .git/hooks/pre-commit
 
 proto:
-	bash bin/app/proto.sh
+	cd internal/infrastructure/proto && \
+	protoc \
+		--go_out=../gapi --go_opt=paths=source_relative \
+		--go-grpc_out=../gapi --go-grpc_opt=paths=source_relative \
+		model.proto
 
 database-start:
-	bash bin/database/start.sh
+	docker compose -f etc/docker-compose-local.yaml up -d
 
 database-stop:
-	bash bin/database/stop.sh
+	docker compose -f etc/docker-compose-local.yaml down -v

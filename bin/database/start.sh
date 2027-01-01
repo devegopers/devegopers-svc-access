@@ -1,1 +1,0 @@
-docker compose -f etc/docker-compose-local.yaml up -d
