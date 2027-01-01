@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package devegopers.svc.golden;
+
+option go_package = "devegopers-svc-golden/internal/infrastructure/gapi;gapi";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+
+message Credential {
+  string id = 1;
+  string username = 3;
+  string hash = 4;
+  string tags = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message LoginRequest {
+  string username = 1;
+  string hash = 2;  
+}
+
+message LoginResponse {
+  string token = 1;
+}
+
+message RegisterCredentialRequest {
+  string username = 2;
+  string hash = 3;
+  string tags = 4;
+}
+
+message RegisterCredentialResponse {
+  string id = 1;
+}
+
+message UpdateCredentialRequest {
+  string id = 1;
+  string username = 2;
+  string hash = 3;
+  string tags = 4;
+}
+
+message GetCredentialRequest {
+  string id = 1;
+}
+
+message DeleteCredentialRequest {
+  string id = 1;
+}
+
+message ListCredentialsByUserRequest {
+  string user_id = 1;
+}
+
+message ListCredentialsByUserResponse {
+  repeated Credential credentials = 1;
+}
+
+message HealthyResponse {
+  google.protobuf.Struct metrics = 1;
+}
+
+service CredentialService {
+  rpc Healthy(google.protobuf.Empty) returns (HealthyResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Register(RegisterCredentialRequest) returns (RegisterCredentialResponse);
+  rpc Update(UpdateCredentialRequest) returns (google.protobuf.Empty);
+  rpc Get(GetCredentialRequest) returns (Credential);
+  rpc Delete(DeleteCredentialRequest) returns (google.protobuf.Empty);
+}
